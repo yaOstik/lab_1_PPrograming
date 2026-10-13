@@ -1,4 +1,4 @@
-public class SendBox {
+public class SendBox    {
     public static int calculateTotal(int sumRemont) {
         System.out.println("Дарова");
         int sumPodatok = sumRemont * 20/100;

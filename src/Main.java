@@ -1,7 +1,13 @@
-import java.awt.*;
+import java.math.BigDecimal;
 
 public class Main {
     public static void main(String[] args) {
+        Parts part1 = new Parts("Колінвал", BigDecimal.valueOf(30000));
+        System.out.println(part1);
+        Staff master1 = new Staff("Mykola", "Pidgornyi", "09677123", MasterTier.GrandMaster, false);
+        Staff master2 = new Staff("Oleg", "Pidgornyi", "09677123", MasterTier.GrandMaster, false);
+        System.out.println(master1);
+
         AutoService service = new AutoService("MalskyGarage");
         Client newClient = new Client("0967177880", "Ostap", "Malskyi");
         System.out.println(newClient);
@@ -24,13 +30,13 @@ public class Main {
         Car newCar1 = new Car("BC7777AA", "Totora", "Mark2", 1999, newClient1);
         System.out.println(newCar1);
 
-        ServiceTicket newTicket = new ServiceTicket(newCar, "Відавал циліндра", 150000);
+        ServiceTicket newTicket = new ServiceTicket(newCar,10000, master1, part1);
         System.out.println(newTicket);
         newTicket.salePrice();
         newTicket.completeTicket();
         System.out.println(newTicket);
 
-        ServiceTicket newTicket1 = new ServiceTicket(newCar1, "Заниження підвіскт", 100000);
+        ServiceTicket newTicket1 = new ServiceTicket(newCar1, 1000, master2, part1 );
         System.out.println(newTicket1);
         newTicket1.salePrice();
         System.out.println(newTicket1);

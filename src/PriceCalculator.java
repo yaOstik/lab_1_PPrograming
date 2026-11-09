@@ -14,6 +14,12 @@ public class PriceCalculator {
         }
         return totalPrice;
     }
+    public static BigDecimal calculateTotalPrice(Parts part, Staff staff, CorporateClient corporateClient){
+        BigDecimal basePrice = calculateTotalPrice(part, staff);
+        if (corporateClient != null){
+            return corporateClient.applyDiscount(basePrice);
+        } else return basePrice;
+    }
 
     private static BigDecimal calculateLaborCost(MasterTier tier) {
         switch (tier) {

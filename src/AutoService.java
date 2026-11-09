@@ -1,3 +1,4 @@
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.ArrayList;
 public class AutoService {
@@ -24,11 +25,11 @@ public class AutoService {
         }
         this.tickets.add(ticket);
     }
-    public double calculateTotalMoney() {
-        double total = 0.0;
+    public BigDecimal calculateTotalMoney() {
+        BigDecimal total = BigDecimal.valueOf(0);
         for (ServiceTicket ticket : this.tickets) {
             if(ticket.getIsCompleated() == true) {
-                total += ticket.getPrice();
+                total = total.add(ticket.getPrice());
             }
         }
         return total;

@@ -10,7 +10,7 @@ public class PriceCalculator {
         BigDecimal totalPrice = partPrice.add(laborCost);
 
         if (totalPrice.compareTo(BigDecimal.valueOf(50000)) > 0) {
-            totalPrice = totalPrice.multiply(new BigDecimal("0.7"));
+            totalPrice = totalPrice.multiply(new BigDecimal("0.9"));
         }
         return totalPrice;
     }
@@ -30,7 +30,7 @@ public class PriceCalculator {
             case Master:
                 return new BigDecimal("15000.00");
             case GrandMaster:
-                return new BigDecimal("18000.00");
+                return new BigDecimal("20000.00");
             default:
                 throw new IllegalArgumentException("Your maister tier cant be unknown or null");
         }

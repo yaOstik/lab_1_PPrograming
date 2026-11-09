@@ -5,7 +5,8 @@ public class Main {
         Parts part1 = new Parts("Колінвал", BigDecimal.valueOf(30000));
         System.out.println(part1);
         Staff master1 = new Staff("Mykola", "Pidgornyi", "09677123", MasterTier.GrandMaster, false);
-        Staff master2 = new Staff("Oleg", "Pidgornyi", "09677123", MasterTier.GrandMaster, false);
+        Staff master2 = new Staff("Oleg", "Pidgornyi", "09677123", MasterTier.Junior, false);
+        Staff master3 = new Staff("Mykola", "Prostofilya", "423556", MasterTier.Master, false);
         System.out.println(master1);
 
         AutoService service = new AutoService("MalskyGarage");
@@ -37,7 +38,7 @@ public class Main {
         newTicket2.completeTicket();
         System.out.println(newTicket2);
 
-        ServiceTicket newTicket3 = new ServiceTicket(newCorpCar1, master2, part1);
+        ServiceTicket newTicket3 = new ServiceTicket(newCorpCar1, master3, part1);
         System.out.println(newTicket3);
         newTicket3.completeTicket();
         System.out.println(newTicket3);

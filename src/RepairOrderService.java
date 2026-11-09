@@ -1,0 +1,30 @@
+import java.util.List;
+import java.util.Optional;
+
+public class RepairOrderService {
+
+    private final RepairOrderRepository repairOrderRepository;
+
+    public RepairOrderService(RepairOrderRepository repairOrderRepository) {
+        this.repairOrderRepository = repairOrderRepository;
+    }
+
+    public ServiceTicket createTicket(Car car, Staff master, Parts part) {
+        ServiceTicket ticket = new ServiceTicket(car, master, part);
+        repairOrderRepository.save(ticket);
+        return ticket;
+    }
+    public ServiceTicket createTicket(Car car, Staff master, Parts part, CorporateClient corporateClient) {
+        ServiceTicket ticket = new ServiceTicket(car, master, part, corporateClient);
+        repairOrderRepository.save(ticket);
+        return ticket;
+    }
+
+    public Optional<ServiceTicket> findTicketByVIN(String vinCode) {
+        return repairOrderRepository.findByVINcode(vinCode);
+    }
+
+    public List<ServiceTicket> getAllTickets() {
+        return repairOrderRepository.findAll();
+    }
+}

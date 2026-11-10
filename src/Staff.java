@@ -39,6 +39,7 @@ public class Staff {
         this.surname = surname;
         this.phoneNumber = phoneNumber;
         this.tier = tier;
+        this.isBusy=isBusy;
     }
     public boolean isBusy(){
         return isBusy;

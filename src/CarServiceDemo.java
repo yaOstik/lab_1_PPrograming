@@ -46,5 +46,13 @@ public class CarServiceDemo {
 
         System.out.println("Total money: " + totalRevenue);
 
+        System.out.println("Neggative result");
+        try {
+            service1.createTicket(newCar1, master2, part1);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Catch illegal error: " + e.getMessage());
+        }
+
     }
 }

@@ -1,3 +1,7 @@
+package main.java.repository;
+
+import main.java.model.ServiceTicket;
+
 import java.util.List;
 import java.util.Optional;
 

@@ -1,9 +1,16 @@
+package main.java.service;
+
+import main.java.model.CorporateClient;
+import main.java.model.MasterTier;
+import main.java.model.Parts;
+import main.java.model.Staff;
+
 import java.math.BigDecimal;
 
 public class PriceCalculator {
     public static BigDecimal calculateTotalPrice(Parts part, Staff staff){
         if (part == null || staff == null){
-            throw new IllegalArgumentException("Parts and stuff cant be null");
+            throw new IllegalArgumentException("main.java.model.Parts and stuff cant be null");
         }
         BigDecimal partPrice = part.getPartPrice();
         BigDecimal laborCost = calculateLaborCost(staff.getTier());
@@ -23,13 +30,13 @@ public class PriceCalculator {
 
     private static BigDecimal calculateLaborCost(MasterTier tier) {
         switch (tier) {
-            case Junior:
+            case MasterTier.Junior:
                 return new BigDecimal("5000.00");
-            case Middle:
+            case MasterTier.Middle:
                 return new BigDecimal("10000.00");
-            case Master:
+            case MasterTier.Master:
                 return new BigDecimal("15000.00");
-            case GrandMaster:
+            case MasterTier.GrandMaster:
                 return new BigDecimal("20000.00");
             default:
                 throw new IllegalArgumentException("Your maister tier cant be unknown or null");

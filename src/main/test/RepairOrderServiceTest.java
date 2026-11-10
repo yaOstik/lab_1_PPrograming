@@ -1,7 +1,13 @@
+package main.test;
+
+import main.java.model.*;
+import main.java.repository.InMemoryRepairOrderRepository;
+import main.java.repository.RepairOrderRepository;
+import main.java.service.RepairOrderService;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -30,7 +36,7 @@ public class RepairOrderServiceTest {
 
         ServiceTicket ticket = service.createTicket(car, master, part);
         assertNotNull(ticket);
-        assertTrue(repository.findByVINcode("BC7878AA").isPresent());
+        Assertions.assertTrue(repository.findByVINcode("BC7878AA").isPresent());
         System.out.println("Finded car by VIN = " + repository.findByVINcode("BC7878AA"));
 
     }

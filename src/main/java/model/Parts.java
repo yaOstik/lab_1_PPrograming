@@ -1,3 +1,5 @@
+package main.java.model;
+
 import java.math.BigDecimal;
 public class Parts {
     private String part;

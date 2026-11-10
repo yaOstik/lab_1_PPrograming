@@ -1,3 +1,10 @@
+package main.java.demo;
+
+import main.java.model.*;
+import main.java.repository.InMemoryRepairOrderRepository;
+import main.java.repository.RepairOrderRepository;
+import main.java.service.RepairOrderService;
+
 import java.math.BigDecimal;
 
 public class CarServiceDemo {
@@ -31,7 +38,7 @@ public class CarServiceDemo {
         t1.completeTicket();
         t3.completeTicket();
 
-        System.out.println("=== Talon history ===");
+        System.out.println("\n=== Talon history ===");
         for (ServiceTicket ticket : service1.getAllTickets()) {
             System.out.println(ticket);
         }

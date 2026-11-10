@@ -1,6 +1,10 @@
+package main.java.repository;
+
+import main.java.model.ServiceTicket;
+
 import java.util.*;
 
-public class InMemoryRepairOrderRepository implements RepairOrderRepository{
+public class InMemoryRepairOrderRepository implements RepairOrderRepository {
          private Map<String, ServiceTicket> storage = new HashMap<>();
 
     @Override

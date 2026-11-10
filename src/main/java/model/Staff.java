@@ -1,3 +1,5 @@
+package main.java.model;
+
 public class Staff {
     private String name;
     private String surname;

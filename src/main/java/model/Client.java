@@ -1,3 +1,5 @@
+package main.java.model;
+
 public class Client {
 
     private String phoneNumber;

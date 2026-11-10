@@ -1,3 +1,5 @@
+package main.java.model;
+
 public class Car {
     private String VINcode;
     private String mark;

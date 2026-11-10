@@ -1,3 +1,5 @@
+package main.java.model;
+
 import java.math.BigDecimal;
 
 public class CorporateClient {
@@ -42,6 +44,6 @@ public class CorporateClient {
 
     @Override
     public String toString() {
-        return "Corporate Client: " + companyName  + ", Discount rate: " + discountRate + ")";
+        return "Corporate main.java.model.Client: " + companyName  + ", Discount rate: " + discountRate + ")";
     }
 }

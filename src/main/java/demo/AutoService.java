@@ -1,3 +1,7 @@
+package main.java.demo;
+
+import main.java.model.ServiceTicket;
+
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.ArrayList;

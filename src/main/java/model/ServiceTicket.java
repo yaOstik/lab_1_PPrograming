@@ -1,3 +1,7 @@
+package main.java.model;
+
+import main.java.service.PriceCalculator;
+
 import java.math.BigDecimal;
 
 public class ServiceTicket {

@@ -14,13 +14,13 @@ public class RepairOrderService {
         this.repairOrderRepository = repairOrderRepository;
     }
 
-    public ServiceTicket createTicket(Car car, Staff master, Parts part) {
+    public ServiceTicket createTicket(Car car, Staff master, Parts... part) {
         ServiceTicket ticket = new ServiceTicket(car, master, part);
         repairOrderRepository.save(ticket);
         return ticket;
     }
-    public ServiceTicket createTicket(Car car, Staff master, Parts part, CorporateClient corporateClient) {
-        ServiceTicket ticket = new ServiceTicket(car, master, part, corporateClient);
+    public ServiceTicket createTicket(Car car, Staff master, CorporateClient corporateClient, Parts... part) {
+        ServiceTicket ticket = new ServiceTicket(car, master, corporateClient, part);
         repairOrderRepository.save(ticket);
         return ticket;
     }

@@ -33,7 +33,9 @@ public class CarServiceDemo {
 
         ServiceTicket t1 = service1.createTicket(newCar1, master1, part1);
         ServiceTicket t2 = service1.createTicket(newCar2, master2, part2);
-        ServiceTicket t3 = service1.createTicket(newCorpCar1, master3, part1, newCorporateClient1);
+        ServiceTicket t3 = service1.createTicket(newCorpCar1, master3, newCorporateClient1, part1);
+
+        t3.addPart(part2);
 
         t1.completeTicket();
         t3.completeTicket();

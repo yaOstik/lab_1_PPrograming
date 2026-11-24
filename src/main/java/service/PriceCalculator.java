@@ -6,13 +6,16 @@ import main.java.model.Parts;
 import main.java.model.Staff;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public class PriceCalculator {
-    public static BigDecimal calculateTotalPrice(Parts part, Staff staff){
+    public static BigDecimal calculateTotalPrice(List<Parts> part, Staff staff){
         if (part == null || staff == null){
             throw new IllegalArgumentException("main.java.model.Parts and stuff cant be null");
         }
-        BigDecimal partPrice = part.getPartPrice();
+        BigDecimal partPrice = part.stream()
+                .map(Parts::getPartPrice)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
         BigDecimal laborCost = calculateLaborCost(staff.getTier());
         BigDecimal totalPrice = partPrice.add(laborCost);
 
@@ -21,7 +24,7 @@ public class PriceCalculator {
         }
         return totalPrice;
     }
-    public static BigDecimal calculateTotalPrice(Parts part, Staff staff, CorporateClient corporateClient){
+    public static BigDecimal calculateTotalPrice(List<Parts> part, Staff staff, CorporateClient corporateClient){
         BigDecimal basePrice = calculateTotalPrice(part, staff);
         if (corporateClient != null){
             return corporateClient.applyDiscount(basePrice);

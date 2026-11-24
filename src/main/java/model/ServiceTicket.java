@@ -3,10 +3,13 @@ package main.java.model;
 import main.java.service.PriceCalculator;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class ServiceTicket {
     private Car car;
-    private Parts part;
+    private List<Parts> part;
     private Staff master;
     private BigDecimal price;
     private boolean isCompleated;
@@ -21,7 +24,7 @@ public class ServiceTicket {
     public boolean getIsCompleated(){
         return isCompleated;
     }
-    public Parts getPart(){
+    public List<Parts> getPart(){
         return part;
     }
     public Staff getMaster(){
@@ -31,12 +34,11 @@ public class ServiceTicket {
         return corporateClient;
     }
 
-    public ServiceTicket(Car car, Staff master, Parts part){
+    public ServiceTicket(Car car, Staff master, Parts... part){
         if (car == null){
             throw new IllegalArgumentException("Не правильно введена машина");
         }
         this.car = car;
-        BigDecimal basePrice = PriceCalculator.calculateTotalPrice(part, master);
 
         this.isCompleated = false;
 
@@ -47,20 +49,24 @@ public class ServiceTicket {
         if (part == null){
             throw new IllegalArgumentException("Part cant be null");
         }
-        this.part = part;
+        for(Parts p: part) {
+            if (p == null) {
+                throw new IllegalArgumentException("Part cant be null");
+            }
+        }
+        this.part = new ArrayList<>(List.of(part));
          if(master.isBusy()){
              throw new IllegalArgumentException("Master is already busy");
          }
          this.master.setBusy(true);
-         this.price = PriceCalculator.calculateTotalPrice(part, master);
+         this.price = PriceCalculator.calculateTotalPrice(this.part, master);
     }
 
-    public ServiceTicket(Car car, Staff master, Parts part, CorporateClient corporateClient){
+    public ServiceTicket(Car car, Staff master, CorporateClient corporateClient, Parts... part){
         if (car == null){
             throw new IllegalArgumentException("Не правильно введена машина");
         }
         this.car = car;
-        BigDecimal basePrice = PriceCalculator.calculateTotalPrice(part, master);
 
         this.isCompleated = false;
 
@@ -71,19 +77,34 @@ public class ServiceTicket {
         if (part == null){
             throw new IllegalArgumentException("Part cant be null");
         }
-        this.part = part;
+        for(Parts p: part) {
+            if (p == null) {
+                throw new IllegalArgumentException("Part cant be null");
+            }
+        }
+        this.part = new ArrayList<>(List.of(part));
         if(master.isBusy()){
             throw new IllegalArgumentException("Master is already busy");
         }
         this.master.setBusy(true);
         this.corporateClient = corporateClient;
-        if (corporateClient != null){
-            this.price = PriceCalculator.calculateTotalPrice(part, master, corporateClient);
-        }
+            this.price = PriceCalculator.calculateTotalPrice(this.part, master, corporateClient);
     }
     public void  completeTicket() {
         this.isCompleated = true;
         this.master.setBusy(false);
+    }
+    public void addPart(Parts... newPart) {
+        if (newPart == null) {
+            throw new IllegalArgumentException("Parts cannot be null");
+        }
+        for (Parts p : newPart) {
+            if (p == null) {
+                throw new IllegalArgumentException("Part item cannot be null");
+            }
+        }
+        this.part.addAll(Arrays.asList(newPart));
+        this.price = PriceCalculator.calculateTotalPrice(this.part, this.master, this.corporateClient);
     }
 
     @Override
